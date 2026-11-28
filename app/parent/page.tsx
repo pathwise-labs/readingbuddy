@@ -4,8 +4,10 @@ import Link from "next/link";
 import HoldGate from "@/components/HoldGate";
 import Mango from "@/components/Mango";
 import { STAGES } from "@/lib/curriculum";
-import { addChild, deleteChild, isMastered, load, progressOf, stageStatus, toPractise, unlockedStages, type Child } from "@/lib/progress";
+import { addChild, deleteChild, isMastered, load, progressOf, setChildVoice, stageStatus, toPractise, unlockedStages, type Child } from "@/lib/progress";
 import { AVATARS, avatarOf } from "@/lib/avatars";
+import { DEFAULT_VOICE, VOICES, voiceOrDefault } from "@/lib/voices";
+import VoicePicker from "@/components/VoicePicker";
 
 export default function Parent() {
   const [passed, setPassed] = useState(false);
@@ -61,10 +63,11 @@ function AddReader({ onDone, onCancel }: { onDone: () => void; onCancel: () => v
   const [name, setName] = useState("");
   const [avatar, setAvatar] = useState(AVATARS[0].id);
   const [consent, setConsent] = useState(false);
+  const [voice, setVoice] = useState(DEFAULT_VOICE);
   const ok = name.trim().length > 0 && consent;
   return (
     <form className="card" style={{ display: "flex", flexDirection: "column", gap: 16 }}
-      onSubmit={(e) => { e.preventDefault(); if (ok) { addChild(name, avatar); onDone(); } }}>
+      onSubmit={(e) => { e.preventDefault(); if (ok) { addChild(name, avatar, voice); onDone(); } }}>
       <h2 style={{ margin: 0 }}>Add a reader</h2>
       <label style={{ display: "flex", flexDirection: "column", gap: 6, fontWeight: 600 }}>
         First name or nickname
@@ -83,6 +86,7 @@ function AddReader({ onDone, onCancel }: { onDone: () => void; onCancel: () => v
           ))}
         </div>
       </fieldset>
+      <VoicePicker value={voice} onChange={setVoice} name={name.trim()} group="new" />
       <label style={{ display: "flex", gap: 10, alignItems: "flex-start", lineHeight: 1.45 }}>
         <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} style={{ width: 22, height: 22, marginTop: 2 }} />
         <span>I am this child&apos;s parent, guardian or teacher, and I agree that their voice can be sent to our speech service to check their reading. Clips are deleted straight away.</span>
@@ -97,6 +101,9 @@ function AddReader({ onDone, onCancel }: { onDone: () => void; onCancel: () => v
 
 function ChildCard({ child, onDeleted }: { child: Child; onDeleted: () => void }) {
   const [confirm, setConfirm] = useState(false);
+  const [voice, setVoice] = useState(voiceOrDefault(child.voice));
+  const [editVoice, setEditVoice] = useState(false);
+  const voiceInfo = VOICES.find((v) => v.id === voice)!;
   const p = progressOf(child.id);
   const a = avatarOf(child.avatar);
   const open = unlockedStages(p);
@@ -116,6 +123,18 @@ function ChildCard({ child, onDeleted }: { child: Child; onDeleted: () => void }
           <div style={{ color: "var(--muted)" }}>Stage {current}: {STAGES[current - 1].title}</div>
         </div>
       </div>
+      {editVoice ? (
+        <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+          <VoicePicker value={voice} name={child.nickname} group={child.id}
+            onChange={(id) => { setVoice(id); setChildVoice(child.id, id); }} />
+          <button type="button" className="btn btn--ghost" onClick={() => setEditVoice(false)}>Done</button>
+        </div>
+      ) : (
+        <div style={{ display: "flex", alignItems: "center", gap: 12, background: "var(--cream)", borderRadius: 16, padding: "10px 14px" }}>
+          <span style={{ flex: 1 }}>Mango&apos;s voice: <strong>{voiceInfo.name}</strong> <span style={{ color: "var(--muted)", fontSize: 14 }}>({voiceInfo.accent}, {voiceInfo.blurb.toLowerCase()})</span></span>
+          <button type="button" className="btn btn--ghost" style={{ fontSize: 14, minHeight: 44, padding: "8px 16px" }} onClick={() => setEditVoice(true)}>Change</button>
+        </div>
+      )}
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(130px, 1fr))", gap: 12 }}>
         <Stat label="Sounds and words learned" value={`${mastered}`} />
         <Stat label="Lessons this week" value={`${week.length}`} />

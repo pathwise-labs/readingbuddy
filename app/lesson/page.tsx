@@ -5,7 +5,7 @@ import Mango, { type MangoMood } from "@/components/Mango";
 import { STAGES, modelLine, promptLine, type Item } from "@/lib/curriculum";
 import { activeChild, buildLesson, progressOf, recordAttempt, recordLesson, unlockedStages, type Child } from "@/lib/progress";
 import { endLine, feedbackLine, greetLine } from "@/lib/lines";
-import { listenAndCheck, prefetch, speak, stopSpeaking, getStatus } from "@/lib/voice";
+import { listenAndCheck, prefetch, speak, stopSpeaking, getStatus, setVoice } from "@/lib/voice";
 import { ensureMic, releaseMic } from "@/lib/recorder";
 import type { Result } from "@/lib/scoring";
 import { STICKERS } from "@/lib/avatars";
@@ -48,6 +48,7 @@ function Lesson() {
     const p = progressOf(c.id);
     const wanted = Number(params.get("stage") || 1);
     const s = unlockedStages(p).includes(wanted) ? wanted : 1;
+    setVoice(c.voice); // this reader's chosen Mango voice
     setChild(c);
     setStage(s);
     const lesson = buildLesson(p, s);

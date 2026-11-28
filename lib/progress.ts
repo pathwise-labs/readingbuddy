@@ -4,7 +4,7 @@
 import { ITEMS, STAGES, itemsForStage, type Item } from "./curriculum";
 import type { Result } from "./scoring";
 
-export interface Child { id: string; nickname: string; avatar: string; createdAt: string }
+export interface Child { id: string; nickname: string; avatar: string; createdAt: string; voice?: string }
 export interface ItemStat { correct: number; attempts: number; okSessions: string[]; lastSeen: string; lastResult: Result }
 export interface LessonLog { date: string; stage: number; stars: number; correct: number; total: number; seconds: number }
 export interface ChildProgress { items: Record<string, ItemStat>; stars: number; lessons: LessonLog[]; stickers: string[] }
@@ -27,9 +27,15 @@ function save(s: Store) {
 }
 const blank = (): ChildProgress => ({ items: {}, stars: 0, lessons: [], stickers: [] });
 
-export function addChild(nickname: string, avatar: string): Child {
+export function setChildVoice(id: string, voice: string) {
   const s = load();
-  const child: Child = { id: crypto.randomUUID(), nickname: nickname.trim().slice(0, 20), avatar, createdAt: new Date().toISOString() };
+  const c = s.children.find((x) => x.id === id);
+  if (c) { c.voice = voice; save(s); }
+}
+
+export function addChild(nickname: string, avatar: string, voice?: string): Child {
+  const s = load();
+  const child: Child = { id: crypto.randomUUID(), nickname: nickname.trim().slice(0, 20), avatar, createdAt: new Date().toISOString(), voice };
   s.children.push(child);
   s.progress[child.id] = blank();
   s.activeChildId = child.id;

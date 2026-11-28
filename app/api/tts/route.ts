@@ -1,9 +1,9 @@
 import { inworldKey, json, rateLimited, sameOrigin } from "@/lib/server/guard";
+import { voiceOrDefault } from "@/lib/voices";
 
 export const runtime = "nodejs";
 
 const MODEL = () => process.env.INWORLD_TTS_MODEL || "inworld-tts-2";
-const VOICE = () => process.env.INWORLD_VOICE_ID || "Ashley";
 const STEER = "[speak slowly, warmly and cheerfully, like a kind teacher talking to a five-year-old]";
 
 // Small in-memory cache: most of Mango's lines repeat, so they cost nothing after the first time.
@@ -17,14 +17,16 @@ export async function POST(req: Request) {
   if (rateLimited(req, "tts", 60)) return json({ error: "slow_down" }, 429);
 
   let text = "";
+  let voice = voiceOrDefault();
   try {
     const body = await req.json();
     text = typeof body?.text === "string" ? body.text.trim() : "";
+    voice = voiceOrDefault(body?.voice); // only the five allowed voices
   } catch { /* fall through */ }
   if (!text || text.length > 300) return json({ error: "bad_text" }, 400);
   text = text.replace(/[\[\]<>]/g, ""); // no injected steering or markup from the client
 
-  const cacheKey = `${MODEL()}|${VOICE()}|${text}`;
+  const cacheKey = `${MODEL()}|${voice}|${text}`;
   let audio = cache.get(cacheKey);
   if (!audio) {
     const model = MODEL();
@@ -33,7 +35,7 @@ export async function POST(req: Request) {
       headers: { Authorization: `Basic ${key}`, "Content-Type": "application/json" },
       body: JSON.stringify({
         text: model === "inworld-tts-2" ? `${STEER} ${text}` : text,
-        voiceId: VOICE(),
+        voiceId: voice,
         modelId: model,
         audioConfig: { audioEncoding: "MP3", sampleRateHertz: 24000, speakingRate: 0.9 },
         ...(model === "inworld-tts-2" ? { deliveryMode: "STABLE" } : {}),

@@ -16,6 +16,9 @@ child-safe line: there is no open-ended AI chat.
   Missed items come back in the next lesson's review.
 - **Grown-ups area** (hold-to-enter gate): add readers with consent, see progress, see words to practise at home,
   delete a reader.
+- **Five voices for Mango:** grown-ups pick Helen (British teacher), Shu (Singaporean), Timothy (American tutor),
+  Poppy (young girl) or Archie (young boy) for each reader, with a Hear button to preview. Set in `lib/voices.ts`;
+  the server only accepts these five.
 - **Demo mode:** with no Inworld key, the app uses the device's built-in voice and speech recognition (best in Chrome),
   so you can try it straight away.
 
@@ -32,7 +35,7 @@ npm test                     # scoring unit tests
 
 1. Import this repo in Vercel (framework preset: Next.js).
 2. Add `INWORLD_API_KEY` (the Base64 key from Inworld Portal → Settings → API Keys) under Environment Variables.
-   Optional: `INWORLD_VOICE_ID` (default `Ashley`), `INWORLD_TTS_MODEL` (default `inworld-tts-2`),
+   Optional: `INWORLD_TTS_MODEL` (default `inworld-tts-2`),
    `INWORLD_STT_MODEL` (default `inworld/inworld-stt-1`).
 3. Deploy. The microphone needs HTTPS, which Vercel provides.
 

@@ -45,3 +45,11 @@ test("digraph segmentation and model lines", () => {
 test("item ids are unique", () => {
   assert.equal(new Set(ITEMS.map((i) => i.id)).size, ITEMS.length);
 });
+
+import { VOICES, voiceOrDefault, DEFAULT_VOICE } from "../lib/voices.ts";
+test("voices: five choices, unknown ids fall back to the default", () => {
+  assert.equal(VOICES.length, 5);
+  assert.equal(voiceOrDefault("Shu"), "Shu");
+  assert.equal(voiceOrDefault("Morgana"), DEFAULT_VOICE);
+  assert.equal(voiceOrDefault(undefined), DEFAULT_VOICE);
+});

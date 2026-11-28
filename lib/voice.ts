@@ -5,6 +5,7 @@
 import { scoreItem, type Result } from "./scoring";
 import type { Item } from "./curriculum";
 import { recordAnswer } from "./recorder";
+import { DEFAULT_VOICE, voiceOrDefault } from "./voices";
 
 export interface Status { tts: boolean; stt: boolean }
 let status: Status | null = null;
@@ -19,22 +20,28 @@ export async function getStatus(): Promise<Status> {
   return status!;
 }
 
-const audioCache = new Map<string, string>(); // text → object URL
+const audioCache = new Map<string, string>(); // voice|text → object URL
 let current: HTMLAudioElement | null = null;
+let currentVoice = DEFAULT_VOICE;
 
-async function fetchVoice(text: string): Promise<string | null> {
-  const hit = audioCache.get(text);
+/** Choose which of the five Inworld voices Mango uses (per reader). */
+export function setVoice(id?: string) { currentVoice = voiceOrDefault(id); }
+
+async function fetchVoice(text: string, voice = currentVoice): Promise<string | null> {
+  const key = `${voice}|${text}`;
+  const hit = audioCache.get(key);
   if (hit) return hit;
-  const r = await fetch("/api/tts", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text }) });
+  const r = await fetch("/api/tts", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text, voice }) });
   if (!r.ok) return null;
   const url = URL.createObjectURL(await r.blob());
-  audioCache.set(text, url);
+  audioCache.set(key, url);
   return url;
 }
 
 /** Warm the cache so the next line plays instantly. */
 export function prefetch(text: string) {
-  void getStatus().then((s) => { if (s.tts) void fetchVoice(text).catch(() => {}); });
+  const voice = currentVoice;
+  void getStatus().then((s) => { if (s.tts) void fetchVoice(text, voice).catch(() => {}); });
 }
 
 export function stopSpeaking() {
@@ -43,12 +50,12 @@ export function stopSpeaking() {
   if (typeof speechSynthesis !== "undefined") speechSynthesis.cancel();
 }
 
-/** Speak a line; resolves when Mango has finished talking. */
-export async function speak(text: string): Promise<void> {
+/** Speak a line; resolves when Mango has finished talking. Pass `voice` to preview a specific voice. */
+export async function speak(text: string, voice?: string): Promise<void> {
   stopSpeaking();
   const s = await getStatus();
   if (s.tts) {
-    const url = await fetchVoice(text).catch(() => null);
+    const url = await fetchVoice(text, voice ? voiceOrDefault(voice) : currentVoice).catch(() => null);
     if (url) {
       await new Promise<void>((resolve) => {
         const a = new Audio(url);
