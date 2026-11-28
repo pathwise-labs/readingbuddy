@@ -1,0 +1,55 @@
+import { inworldKey, json, rateLimited, sameOrigin } from "@/lib/server/guard";
+
+export const runtime = "nodejs";
+
+const MODEL = () => process.env.INWORLD_TTS_MODEL || "inworld-tts-2";
+const VOICE = () => process.env.INWORLD_VOICE_ID || "Ashley";
+const STEER = "[speak slowly, warmly and cheerfully, like a kind teacher talking to a five-year-old]";
+
+// Small in-memory cache: most of Mango's lines repeat, so they cost nothing after the first time.
+const cache = new Map<string, Buffer>();
+const MAX_CACHE = 400;
+
+export async function POST(req: Request) {
+  if (!sameOrigin(req)) return json({ error: "forbidden" }, 403);
+  const key = inworldKey();
+  if (!key) return json({ error: "not_configured" }, 503);
+  if (rateLimited(req, "tts", 60)) return json({ error: "slow_down" }, 429);
+
+  let text = "";
+  try {
+    const body = await req.json();
+    text = typeof body?.text === "string" ? body.text.trim() : "";
+  } catch { /* fall through */ }
+  if (!text || text.length > 300) return json({ error: "bad_text" }, 400);
+  text = text.replace(/[\[\]<>]/g, ""); // no injected steering or markup from the client
+
+  const cacheKey = `${MODEL()}|${VOICE()}|${text}`;
+  let audio = cache.get(cacheKey);
+  if (!audio) {
+    const model = MODEL();
+    const r = await fetch("https://api.inworld.ai/tts/v1/voice", {
+      method: "POST",
+      headers: { Authorization: `Basic ${key}`, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        text: model === "inworld-tts-2" ? `${STEER} ${text}` : text,
+        voiceId: VOICE(),
+        modelId: model,
+        audioConfig: { audioEncoding: "MP3", sampleRateHertz: 24000, speakingRate: 0.9 },
+        ...(model === "inworld-tts-2" ? { deliveryMode: "STABLE" } : {}),
+      }),
+    });
+    if (!r.ok) {
+      console.error("Inworld TTS error", r.status, (await r.text()).slice(0, 300));
+      return json({ error: "tts_failed" }, 502);
+    }
+    const j = (await r.json()) as { audioContent?: string };
+    if (!j.audioContent) return json({ error: "tts_empty" }, 502);
+    audio = Buffer.from(j.audioContent, "base64");
+    if (cache.size >= MAX_CACHE) cache.delete(cache.keys().next().value!);
+    cache.set(cacheKey, audio);
+  }
+  return new Response(new Uint8Array(audio), {
+    headers: { "content-type": "audio/mpeg", "cache-control": "private, max-age=86400" },
+  });
+}
