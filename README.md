@@ -1,22 +1,22 @@
 # Reading Buddy
 
-Read aloud with **Reading Buddy**, a friendly fox tutor. Reading Buddy is a phonics tutor for kindergarten (ages 4–6), built from the
+Read aloud with **Kiki the fox**. Reading Buddy is a phonics tutor for kindergarten (ages 4–6), built from the
 *Kindergarten English Reading Tutor* PRD and the "Sunset Pop" (Mango) brand kit by Pathwise Academy.
 
-Reading Buddy speaks with **Inworld TTS** and checks the child's reading with **Inworld STT**. Every reply is a scripted,
+Kiki speaks with **Inworld TTS** and checks the child's reading with **Inworld STT**. Every reply is a scripted,
 child-safe line: there is no open-ended AI chat.
 
 ## What's in the MVP
 
 - **Stages 1–4:** letter sounds → blending CVC words → digraphs (sh, ch, th, ck) → tricky sight words (48 items).
-- **Lesson loop:** Reading Buddy greets the child by name, models new items, the child taps the mic and reads, and Reading Buddy gives
-  kind feedback. A child gets up to 2 retries, then Reading Buddy says it with them and moves on. Lessons have 10 items,
+- **Lesson loop:** Kiki greets the child by name, models new items, the child taps the mic and reads, and Kiki gives
+  kind feedback. A child gets up to 2 retries, then Kiki says it with them and moves on. Lessons have 10 items,
   with stars and a sticker at the end.
 - **Mastery:** an item is learned once it's read correctly on two different days. A stage unlocks the next at 80%.
   Missed items come back in the next lesson's review.
 - **Grown-ups area** (hold-to-enter gate): add readers with consent, see progress, see words to practise at home,
   delete a reader.
-- **Five voices for Reading Buddy:** grown-ups pick Helen (British teacher), Shu (Singaporean), Timothy (American tutor),
+- **Five voices for Kiki:** grown-ups pick Helen (British teacher), Shu (Singaporean), Timothy (American tutor),
   Poppy (young girl) or Archie (young boy) for each reader, with a Hear button to preview. Set in `lib/voices.ts`;
   the server only accepts these five.
 - **Demo mode:** with no Inworld key, the app uses the device's built-in voice and speech recognition (best in Chrome),
@@ -58,5 +58,5 @@ Tablet (Next.js pages) ──text──▶ /api/tts ─────────�
 - [ ] Test reading-check accuracy with 5–10 real kindergarten children; tune `accept`/`near` lists in `lib/curriculum.ts`.
 - [ ] Pick the Inworld voice (Helen at 1.15x is the default).
 - [ ] Supabase auth + database for parent/teacher accounts and syncing across devices; teacher class codes.
-- [ ] Replace emoji pictures with illustrated cards; draw the fox's animation set.
+- [ ] Replace emoji pictures with illustrated cards; draw Kiki's animation set.
 - [ ] Move the rate limiter to Vercel KV/Upstash before a public launch.

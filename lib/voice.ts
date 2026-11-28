@@ -1,5 +1,5 @@
 "use client";
-// Reading Buddy's voice and ears on the client. Talks only to our own API routes.
+// Kiki's voice and ears on the client. Talks only to our own API routes.
 // If Inworld isn't configured yet (no API key), falls back to the browser's built-in
 // speech so the app can still be tried in demo mode.
 import { scoreItem, type Result } from "./scoring";
@@ -24,7 +24,7 @@ const audioCache = new Map<string, string>(); // voice|text → object URL
 let current: HTMLAudioElement | null = null;
 let currentVoice = DEFAULT_VOICE;
 
-/** Choose which of the five Inworld voices Reading Buddy uses (per reader). */
+/** Choose which of the five Inworld voices Kiki uses (per reader). */
 export function setVoice(id?: string) { currentVoice = voiceOrDefault(id); }
 
 async function fetchVoice(text: string, voice = currentVoice): Promise<string | null> {
@@ -50,7 +50,7 @@ export function stopSpeaking() {
   if (typeof speechSynthesis !== "undefined") speechSynthesis.cancel();
 }
 
-/** Speak a line; resolves when Reading Buddy has finished talking. Pass `voice` to preview a specific voice. */
+/** Speak a line; resolves when Kiki has finished talking. Pass `voice` to preview a specific voice. */
 export async function speak(text: string, voice?: string): Promise<void> {
   stopSpeaking();
   const s = await getStatus();

@@ -48,7 +48,7 @@ function Lesson() {
     const p = progressOf(c.id);
     const wanted = Number(params.get("stage") || 1);
     const s = unlockedStages(p).includes(wanted) ? wanted : 1;
-    setVoice(c.voice); // this reader's chosen Reading Buddy voice
+    setVoice(c.voice); // this reader's chosen voice for Kiki
     setChild(c);
     setStage(s);
     const lesson = buildLesson(p, s);
@@ -164,7 +164,7 @@ function Lesson() {
         <p className="read-text" style={{ margin: 0, fontSize: 22, color: "var(--muted)" }}>{STAGES[stage - 1].subtitle}</p>
         {micError && (
           <div className="card read-text" role="alert" style={{ fontSize: 18 }}>
-            Reading Buddy needs to hear you! Ask a grown-up to allow the microphone, then tap Start again.
+            Kiki needs to hear you! Ask a grown-up to allow the microphone, then tap Start again.
           </div>
         )}
         <button type="button" className="btn btn--primary btn--block" style={{ fontSize: 22, minHeight: 68 }} onClick={begin}>

@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Reading Buddy",
-  description: "Reading Buddy: read aloud with your friendly fox tutor. Phonics practice for kindergarten.",
+  description: "Reading Buddy: read aloud with Kiki the fox. Phonics practice for kindergarten.",
 };
 
 export const viewport: Viewport = {

@@ -7,7 +7,7 @@ const MODEL = () => process.env.INWORLD_TTS_MODEL || "inworld-tts-2";
 const STEER = "[speak warmly and cheerfully at a lively, natural pace, like a fun teacher talking to a five-year-old]";
 const SPEAKING_RATE = 1.15; // 1.0 = normal; Inworld allows 0.5–1.5
 
-// Small in-memory cache: most of Reading Buddy's lines repeat, so they cost nothing after the first time.
+// Small in-memory cache: most of Kiki's lines repeat, so they cost nothing after the first time.
 const cache = new Map<string, Buffer>();
 const MAX_CACHE = 400;
 

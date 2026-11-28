@@ -32,7 +32,7 @@ export const STAGES: Stage[] = [
   { n: 4, title: "Tricky words", subtitle: "the, I, you", intro: "Tricky words we just know by heart!" },
 ];
 
-/** How Reading Buddy says each sound when modelling a word (phonics, not letter names). */
+/** How Kiki says each sound when modelling a word (phonics, not letter names). */
 export const PHON: Record<string, string> = {
   s: "sss", a: "ah", t: "tuh", p: "puh", i: "ih", n: "nnn", m: "mmm", d: "duh",
   g: "guh", o: "oh", c: "kuh", k: "kuh", e: "eh", u: "uh", r: "rrr", h: "hhh",
@@ -108,7 +108,7 @@ export const ITEMS: Item[] = [
 export const itemsForStage = (stage: number) => ITEMS.filter((i) => i.stage === stage);
 export const itemById = (id: string) => ITEMS.find((i) => i.id === id);
 
-/** Reading Buddy's spoken model of an item, sounded out the phonics way. */
+/** Kiki's spoken model of an item, sounded out the phonics way. */
 export function modelLine(item: Item): string {
   if (item.type === "sound") {
     const p = PHON[item.text] ?? item.text;
@@ -130,7 +130,7 @@ export function segment(word: string): string[] {
   return out;
 }
 
-/** What Reading Buddy asks before the child speaks. */
+/** What Kiki asks before the child speaks. */
 export function promptLine(item: Item): string {
   if (item.type === "sound") return `What sound does this letter make?`;
   if (item.type === "sight") return `Can you read this tricky word?`;

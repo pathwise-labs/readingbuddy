@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { VOICES, voiceOrDefault } from "@/lib/voices";
 import { getStatus, speak, stopSpeaking } from "@/lib/voice";
 
-/** Pick one of Reading Buddy's five voices, with a "Hear" button for each. */
+/** Pick one of Kiki's five voices, with a "Hear" button for each. */
 export default function VoicePicker({ value, onChange, name = "", group }: { value?: string; onChange: (id: string) => void; name?: string; group: string }) {
   const selected = voiceOrDefault(value);
   const [playing, setPlaying] = useState<string | null>(null);
@@ -12,13 +12,13 @@ export default function VoicePicker({ value, onChange, name = "", group }: { val
 
   const preview = async (id: string) => {
     setPlaying(id);
-    await speak(`Hi${name ? ` ${name}` : ""}! It's me, your Reading Buddy! Let's read together. Great reading!`, id);
+    await speak(`Hi${name ? ` ${name}` : ""}! It's me, Kiki! Let's read together. Great reading!`, id);
     setPlaying((p) => (p === id ? null : p));
   };
 
   return (
     <fieldset style={{ border: 0, padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: 8 }}>
-      <legend style={{ fontWeight: 600, marginBottom: 8 }}>Reading Buddy&apos;s voice</legend>
+      <legend style={{ fontWeight: 600, marginBottom: 8 }}>Kiki&apos;s voice</legend>
       {VOICES.map((v) => {
         const on = v.id === selected;
         return (
