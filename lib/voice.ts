@@ -73,7 +73,7 @@ function browserSpeak(text: string): Promise<void> {
   return new Promise((resolve) => {
     if (typeof speechSynthesis === "undefined") return resolve();
     const u = new SpeechSynthesisUtterance(text.replace(/\.\.\./g, ","));
-    u.rate = 0.85; u.pitch = 1.2; u.lang = "en-GB";
+    u.rate = 1.05; u.pitch = 1.2; u.lang = "en-GB";
     const voice = speechSynthesis.getVoices().find((v) => v.lang.startsWith("en-GB")) ?? speechSynthesis.getVoices().find((v) => v.lang.startsWith("en"));
     if (voice) u.voice = voice;
     u.onend = u.onerror = () => resolve();

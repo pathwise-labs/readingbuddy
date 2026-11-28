@@ -4,7 +4,8 @@ import { voiceOrDefault } from "@/lib/voices";
 export const runtime = "nodejs";
 
 const MODEL = () => process.env.INWORLD_TTS_MODEL || "inworld-tts-2";
-const STEER = "[speak slowly, warmly and cheerfully, like a kind teacher talking to a five-year-old]";
+const STEER = "[speak warmly and cheerfully at a lively, natural pace, like a fun teacher talking to a five-year-old]";
+const SPEAKING_RATE = 1.15; // 1.0 = normal; Inworld allows 0.5–1.5
 
 // Small in-memory cache: most of Mango's lines repeat, so they cost nothing after the first time.
 const cache = new Map<string, Buffer>();
@@ -37,7 +38,7 @@ export async function POST(req: Request) {
         text: model === "inworld-tts-2" ? `${STEER} ${text}` : text,
         voiceId: voice,
         modelId: model,
-        audioConfig: { audioEncoding: "MP3", sampleRateHertz: 24000, speakingRate: 0.9 },
+        audioConfig: { audioEncoding: "MP3", sampleRateHertz: 24000, speakingRate: SPEAKING_RATE },
         ...(model === "inworld-tts-2" ? { deliveryMode: "STABLE" } : {}),
       }),
     });
