@@ -1,6 +1,6 @@
 export type MangoMood = "idle" | "talking" | "listening" | "happy" | "thinking";
 
-/** Mango the Fox: the tutor mascot from the brand board. Mouth and ears animate with mood. */
+/** Reading Buddy, the fox tutor mascot (Mango "Sunset Pop" brand board). Mouth and ears animate with mood. */
 export default function Mango({ size = 96, mood = "idle" }: { size?: number; mood?: MangoMood }) {
   const ink = "#3A2414";
   const fur = "#FF7A1A";
@@ -11,7 +11,7 @@ export default function Mango({ size = 96, mood = "idle" }: { size?: number; moo
       height={size}
       className={`mascot mascot--${mood}`}
       role="img"
-      aria-label="Mango the Fox"
+      aria-label="Reading Buddy"
     >
       <g className="mascot__ear">
         <path d="M20 14 L46 40 L22 58 Z" fill={fur} />

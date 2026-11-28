@@ -26,7 +26,7 @@ export function editDistance(a: string, b: string): number {
 
 /**
  * Judge what the child said against the item.
- * - Letter sounds (stage 1): gentle. Any attempt counts as "close" so Mango models it back;
+ * - Letter sounds (stage 1): gentle. Any attempt counts as "close" so Reading Buddy models it back;
  *   the sound, letter name or picture word counts as "ok". (Speech-to-text is weak on lone sounds.)
  * - Words: exact or an accepted homophone = ok; one letter off on a short word, or a known
  *   near-miss = close; anything else = try.

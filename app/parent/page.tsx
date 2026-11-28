@@ -37,7 +37,7 @@ export default function Parent() {
       {children.length === 0 && !adding && (
         <div className="card" style={{ display: "flex", flexDirection: "column", gap: 12 }}>
           <h2 style={{ margin: 0 }}>Welcome to Reading Buddy</h2>
-          <p style={{ margin: 0, lineHeight: 1.5 }}>Mango the Fox listens to your child read aloud and helps with letter sounds, blending and tricky words. Lessons take 5 to 8 minutes.</p>
+          <p style={{ margin: 0, lineHeight: 1.5 }}>Reading Buddy listens to your child read aloud and helps with letter sounds, blending and tricky words. Lessons take 5 to 8 minutes.</p>
           <button type="button" className="btn btn--primary" onClick={() => setAdding(true)}>Add a reader</button>
         </div>
       )}
@@ -73,7 +73,7 @@ function AddReader({ onDone, onCancel }: { onDone: () => void; onCancel: () => v
         First name or nickname
         <input value={name} onChange={(e) => setName(e.target.value)} maxLength={20} autoComplete="off"
           style={{ font: "inherit", fontSize: 20, padding: "12px 14px", borderRadius: 14, border: "2px solid var(--line)" }} />
-        <span style={{ fontWeight: 400, fontSize: 13, color: "var(--muted)" }}>No surname needed. Mango says this name out loud.</span>
+        <span style={{ fontWeight: 400, fontSize: 13, color: "var(--muted)" }}>No surname needed. Reading Buddy says this name out loud.</span>
       </label>
       <fieldset style={{ border: 0, padding: 0, margin: 0 }}>
         <legend style={{ fontWeight: 600, marginBottom: 8 }}>Pick an avatar</legend>
@@ -131,7 +131,7 @@ function ChildCard({ child, onDeleted }: { child: Child; onDeleted: () => void }
         </div>
       ) : (
         <div style={{ display: "flex", alignItems: "center", gap: 12, background: "var(--cream)", borderRadius: 16, padding: "10px 14px" }}>
-          <span style={{ flex: 1 }}>Mango&apos;s voice: <strong>{voiceInfo.name}</strong> <span style={{ color: "var(--muted)", fontSize: 14 }}>({voiceInfo.accent}, {voiceInfo.blurb.toLowerCase()})</span></span>
+          <span style={{ flex: 1 }}>Reading Buddy&apos;s voice: <strong>{voiceInfo.name}</strong> <span style={{ color: "var(--muted)", fontSize: 14 }}>({voiceInfo.accent}, {voiceInfo.blurb.toLowerCase()})</span></span>
           <button type="button" className="btn btn--ghost" style={{ fontSize: 14, minHeight: 44, padding: "8px 16px" }} onClick={() => setEditVoice(true)}>Change</button>
         </div>
       )}

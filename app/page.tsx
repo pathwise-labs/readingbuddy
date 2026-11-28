@@ -17,7 +17,7 @@ export default function Home() {
     <main className="screen" style={{ alignItems: "center", textAlign: "center", justifyContent: "center" }}>
       <Mango size={150} mood="happy" />
       <h1 style={{ margin: 0, fontSize: 44, fontWeight: 700 }}>Reading Buddy</h1>
-      <p className="read-text" style={{ margin: 0, fontSize: 20, color: "var(--muted)" }}>Read with Mango the Fox!</p>
+      <p className="read-text" style={{ margin: 0, fontSize: 20, color: "var(--muted)" }}>Read with your Reading Buddy!</p>
 
       {children === null ? null : children.length === 0 ? (
         <div className="card" style={{ display: "flex", flexDirection: "column", gap: 14, width: "100%" }}>

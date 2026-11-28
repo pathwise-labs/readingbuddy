@@ -1,7 +1,7 @@
 import { modelLine, type Item } from "./curriculum.ts";
 import type { Result } from "./scoring.ts";
 
-// Mango's scripted lines (PRD: no open-ended AI replies). {name} and {model} are filled in.
+// Reading Buddy's scripted lines (PRD: no open-ended AI replies). {name} and {model} are filled in.
 const OK = [
   "Great reading, {name}!",
   "Yes! You did it, {name}!",
@@ -35,6 +35,6 @@ export function feedbackLine(opts: { item: Item; result: Result; name: string; a
   return template.replaceAll("{name}", name).replaceAll("{model}", modelLine(item));
 }
 
-export const greetLine = (name: string, intro: string) => `Hi ${name}! It's me, Mango! ${intro}`;
+export const greetLine = (name: string, intro: string) => `Hi ${name}! It's me, your Reading Buddy! ${intro}`;
 export const endLine = (name: string, stars: number) =>
   stars >= 3 ? `Amazing reading, ${name}! You got ${stars} stars!` : `Great work today, ${name}! See you next time!`;
